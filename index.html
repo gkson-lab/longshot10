@@ -10,6 +10,17 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
+<!-- Sentry: errors and page-load timings, so breakages get noticed. No replay, no cookies, no IPs, no console lines. -->
+<script src="https://browser.sentry-cdn.com/11.23.0/bundle.tracing.min.js" integrity="sha384-2YbXV5KQkGzJTAMFjIh8BNUmVNA5y7Y/x5XVi3Yck30DjyxfL8gCvuu2kKpqrYdw" crossorigin="anonymous"></script>
+<script>
+  window.Sentry && Sentry.init({
+    dsn: "https://9583202686651323d1a4157a8bf0c2f2@o4512556870402048.ingest.us.sentry.io/4512556990857216",
+    environment: /^(localhost|127\.|\[::1\]|$)/.test(location.hostname) ? "development" : "production",
+    integrations: [Sentry.browserTracingIntegration()],
+    tracesSampleRate: 0.1,
+    beforeBreadcrumb: function (b) { return b.category === "console" ? null : b; }
+  });
+</script>
 <script>
   // Apply the saved theme before first paint so the page never flashes the wrong colours.
   try { const ix = JSON.parse(localStorage.getItem('rngdle10:slots')); const id = ix && ix.active; const s = JSON.parse(localStorage.getItem(!id || id === 'main' ? 'rngdle10:v3' : 'rngdle10:slot:' + id)); if (s && s.settings) { const d = document.documentElement.dataset; d.theme = s.settings.theme; d.tone = s.settings.tone || (['daylight', 'graph', 'spectrum'].indexOf(s.settings.theme) >= 0 ? 'light' : 'dark'); d.effects = s.settings.effects; d.text = s.settings.text || 'normal'; d.density = s.settings.density || 'comfortable'; } } catch (e) {}
